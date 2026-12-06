@@ -147,3 +147,16 @@ debugger](https://docs.python.org/3/library/pdb.html) can instruct the client to
 automatically open the debugger if any errors occur by supplying the `--pdb`
 option to the command.  Like the `-l`/`--log-level` option, the `--pdb` option
 must be placed between `dandi` and the name of the subcommand.
+
+### Errors from the `keyring` backend
+
+If the DANDI CLI encounters an error while fetching the API key from the default `keyring` backend (for example, because the backend needs a GUI but you are in a plain terminal), it falls back to an encrypted keyfile (the `keyrings.alt.file.EncryptedKeyring` backend).
+If the keyfile does not already exist, the CLI asks for confirmation:
+
+- If you answer "yes," the `keyring` [configuration file](https://github.com/jaraco/keyring#configuring) is set to use `EncryptedKeyring` as the default backend, unless the configuration file already exists.
+- If you answer "no," the CLI exits with an error, and you must store the API key where the CLI can find it yourself (see [Storing Access Credentials](#storing-access-credentials)).
+
+By default, the encrypted keyfile is located at:
+
+- Linux and macOS: `$XDG_DATA_HOME/python_keyring/crypted_pass.cfg` if `XDG_DATA_HOME` is set to a nonempty string, otherwise `~/.local/share/python_keyring/crypted_pass.cfg`
+- Windows: `%LOCALAPPDATA%\Python Keyring\crypted_pass.cfg` if `LOCALAPPDATA` is set, otherwise `%ProgramData%\Python Keyring\crypted_pass.cfg` if `ProgramData` is set, otherwise `Python Keyring\crypted_pass.cfg` in the current directory
