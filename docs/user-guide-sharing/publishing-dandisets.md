@@ -48,3 +48,5 @@ You can refer to DANDI using any of the following options:
 * Using an RRID [RRID:SCR_017571](https://scicrunch.org/scicrunch/Resources/record/nlx_144509-1/SCR_017571/resolver). 
 
 * Using the DANDI CLI reference: https://doi.org/10.5281/zenodo.3692138
+
+* Using the DANDI FAIRsharing record: https://doi.org/10.25504/FAIRsharing.f2c119
