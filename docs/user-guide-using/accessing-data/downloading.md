@@ -80,8 +80,13 @@ For example:
 
 ### Download part of a Zarr
 [Zarr](https://zarr.dev/) assets are directory trees that can contain many files, and you may need only a subset of them.
-The `--zarr` option lets you filter which entries within a Zarr asset are downloaded, so you can avoid transferring the full tree.
+Available in version `0.82.0` and later, the options below let you download only part of a Zarr, so you can avoid transferring the full tree.
 
+To download only the files at or under a path within a Zarr, add that path to the Zarr's URL:
+
+    dandi download dandi://dandi/<dandiset-id>@<version>/<path>/<path within the Zarr>
+
+The `--zarr` option selects files with a filter instead.
 The most common use is the `--zarr metadata` alias, which downloads only the Zarr metadata files (e.g. `zarr.json`, `.zarray`, `.zgroup`, `.zattrs`, `.zmetadata`) without any of the chunk data:
 
     dandi download --zarr metadata dandi://dandi/001278@draft/sourcedata/raw/sub-Hb1/micr/sub-Hb1_sample-lefthemi_acq-overview_XPCT.ome.zarr
@@ -90,11 +95,17 @@ You can also filter using an explicit `--zarr TYPE:PATTERN` expression, where `T
 
 | Type | Syntax | Description |
 |------|--------|-------------|
-| `glob:PATTERN` | `--zarr glob:'**/.z*'` | Download entries whose zarr-internal path matches the glob pattern, using `fnmatch` semantics per path component. `*` matches within a component, `**` matches across directory levels. |
-| `path:PREFIX` | `--zarr path:0/1/2` | Download entries whose zarr-internal path starts with the prefix. |
-| `regex:PATTERN` | `--zarr regex:'\.z(array|group|attrs)$'` | Download entries whose zarr-internal path matches the regular expression. |
+| `glob:PATTERN` | `--zarr 'glob:**/.z*'` | Download files whose path within the Zarr matches the glob pattern. `*` matches within one folder level, and `**` matches across levels. |
+| `path:PATH` | `--zarr path:0/1/2` | Download the file or folder at that path within the Zarr, and everything under it. For example, `path:0/1` matches `0/1/...` but not `0/10/...`. |
+| `regex:PATTERN` | `--zarr 'regex:\.z(array|group|attrs)$'` | Download files whose path within the Zarr contains a match for the regular expression. Start the pattern with `^` to match from the beginning of the path. |
 
-The `--zarr` option may be given multiple times, in which case an entry is downloaded if it matches **any** of the filters.
+The `--zarr` option may be given multiple times, and a path in the URL can be combined with it.
+A file is downloaded if it matches **any** of them.
+
+Each downloaded file is checked against its checksum, but the Zarr as a whole is not, since the local copy is incomplete.
+For the same reason, `--zarr` can't be combined with `--sync`, and local files that aren't on the server are left in place.
+
+To upload changes to part of a Zarr, see [Uploading part of a Zarr](../../user-guide-sharing/uploading-data.md#uploading-part-of-a-zarr).
 
 ## Using DataLad
 

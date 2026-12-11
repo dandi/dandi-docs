@@ -60,15 +60,28 @@ For command-line users or those with larger datasets, the DANDI CLI provides a p
 #### Uploading part of a Zarr
 
 By default, `dandi upload` synchronizes a [Zarr](https://zarr.dev/) asset in full, whereby files that exist on the server but not locally are deleted so the remote copy matches your local copy exactly.
-When you only want to add or update a subset of a Zarr's files, use `--zarr-mode patch`:
+When you only want to add or update a subset of a Zarr's files, such as its metadata files (e.g. `.zattrs` or `zarr.json`), use `--zarr-mode patch` (DANDI CLI `0.82.0` and later):
 
-```bash
-dandi upload --zarr-mode patch
-```
+1. **Download the part of the Zarr you need**, with `--preserve-tree` and `--zarr metadata`
+   ```bash
+   dandi download --preserve-tree --zarr metadata dandi://dandi/<dataset_id>@draft/<path to Zarr>/<path within the Zarr>
+   cd <dataset_id>
+   ```
+   `--preserve-tree` also downloads the `dandiset.yaml` file and keeps the Dandiset's folder structure, which `dandi upload` needs.
+   `--zarr metadata` adds the metadata files of the whole Zarr, without which `dandi upload` can't validate the Zarr.
+   See [Download part of a Zarr](../user-guide-using/accessing-data/downloading.md#download-part-of-a-zarr) for other ways to select files.
+2. **Add or change files** in the downloaded Zarr.
+3. **Upload the Zarr** in patch mode
+   ```bash
+   dandi upload --zarr-mode patch <path to Zarr>
+   ```
 
-In patch mode, only modified or new local files are uploaded, and remote files that are absent locally are **not** deleted.
-This is useful for editing metadata or adding to a large Zarr without needing a complete local copy.
-The default, `--zarr-mode full`, performs the usual full synchronization (including deletions).
+!!! warning
+    Always use `--zarr-mode patch` to upload a partial copy of a Zarr.
+    The default, `--zarr-mode full`, would delete every file on the server that you didn't download.
+
+In patch mode, only modified or new local files are uploaded, and remote files that are absent locally are **not** deleted, so deleting a local file doesn't delete it from the server.
+The one exception is a remote file that conflicts with a local one, such as a file where your copy has a folder of the same name: it is deleted so that the local one can be uploaded.
 
 ## Storing Access Credentials
 
