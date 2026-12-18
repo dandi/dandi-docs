@@ -121,7 +121,7 @@ extra:
   homepage: https://dandiarchive.org
   analytics:
     provider: google
-    property: G-15WQLCLQ3L
+    property: !ENV GOOGLE_ANALYTICS_KEY
   social:
     - icon: fontawesome/brands/slack
       link: https://dandiarchive.slack.com
