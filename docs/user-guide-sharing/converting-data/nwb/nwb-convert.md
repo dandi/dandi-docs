@@ -54,7 +54,7 @@ nwb-convert works with any AI agent that supports [Agent Skills](https://agentsk
 
     2. Start a new session at [claude.ai/code](https://claude.ai/code).
 
-    3. Give the session access to your data. It cannot open files on your computer unless you [connect a folder](https://code.claude.com/docs/en/claude-code-on-the-web#use-a-folder-on-your-computer-from-a-cloud-session) through the Claude desktop app.
+    3. Give the web session access to your data. For a small recording session, you may be able to simply attach the files directly. The web session cannot open other files on your computer unless you [connect a folder](https://code.claude.com/docs/en/claude-code-on-the-web#use-a-folder-on-your-computer-from-a-cloud-session) through the Claude desktop app.
 
     4. To upload to DANDI from the session, [allow the domains](https://code.claude.com/docs/en/cloud-environments#allow-specific-domains) `api.dandiarchive.org` and `dandiarchive.s3.amazonaws.com`.
 
