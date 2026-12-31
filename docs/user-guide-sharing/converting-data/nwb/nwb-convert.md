@@ -7,8 +7,10 @@
 
     An agent can take shortcuts like these without asking you:
 
-    - Storing a voltage recording as a generic `TimeSeries` instead of an `ElectricalSeries`, which leaves out the electrodes and their metadata
-    - Making up a value, such as a gain or a conversion factor, so that the conversion runs
+    - Using generic neurodata types (such as `TimeSeries`) instead of more modality-specific ones
+    - Data streams are aligned correctly in time
+    - Damaged or incomplete sessions were handled the way you want
+    - The agent did not fill in metadata that you cannot confirm
 
     Before you upload, check the generated code, the metadata, and the converted files against your source data.
 
