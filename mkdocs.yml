@@ -46,6 +46,7 @@ nav:
       - NWB GUIDE: "user-guide-sharing/converting-data/nwb/nwb-guide.md"
       - NeuroConv: "user-guide-sharing/converting-data/nwb/neuroconv.md"
       - PyNWB and MatNWB: "user-guide-sharing/converting-data/nwb/pynwb-matnwb.md"
+      - NWB Convert Skill: "user-guide-sharing/converting-data/nwb/nwb-convert.md"
     - Validating Files: "user-guide-sharing/validating-files.md"
     - Uploading Data: "user-guide-sharing/uploading-data.md"
     - Dandiset Metadata: "user-guide-sharing/dandiset-metadata.md"

@@ -25,7 +25,9 @@ Several tools are available to help you convert your data to NWB format:
 
 3. **[PyNWB](https://pynwb.readthedocs.io/)** and **[MatNWB](https://matnwb.readthedocs.io/)** are APIs in Python and MATLAB that allow full flexibility in reading and writing data. ([PyNWB tutorials](https://pynwb.readthedocs.io/en/stable/tutorials/index.html), [MatNWB tutorials](https://matnwb.readthedocs.io/en/latest/pages/tutorials/index.html))
 
-4. **[NWB Overview Docs](https://nwb-overview.readthedocs.io)** points to more tools helpful for working with NWB files.
+4. **[nwb-convert](./nwb-convert.md)** is a skill for AI coding agents, developed and tested with Claude Code. It guides you through the whole process, from inspecting your files and writing the conversion code to uploading to DANDI. ([Source repository](https://github.com/NeurodataWithoutBorders/nwb-skills))
+
+5. **[NWB Overview Docs](https://nwb-overview.readthedocs.io)** points to more tools helpful for working with NWB files.
 
 ## Getting Help
 
