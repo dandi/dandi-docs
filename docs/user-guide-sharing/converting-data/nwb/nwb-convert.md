@@ -1,19 +1,20 @@
 # NWB Convert Skill
 
-[nwb-convert](https://github.com/NeurodataWithoutBorders/nwb-skills#nwb-convert) is a skill for AI coding agents. It guides you through converting your data to NWB and publishing it on DANDI. The skill is maintained in the [NeurodataWithoutBorders/nwb-skills](https://github.com/NeurodataWithoutBorders/nwb-skills) repository.
+[nwb-convert](https://github.com/NeurodataWithoutBorders/nwb-skills#nwb-convert) is a skill for AI coding agents: a set of instructions that an agent follows to guide you through converting your data to NWB and publishing it on DANDI. The skill is maintained in the [NeurodataWithoutBorders/nwb-skills](https://github.com/NeurodataWithoutBorders/nwb-skills) repository.
 
-We develop and test nwb-convert with [Claude Code](https://code.claude.com/docs/en/overview), and we recommend the latest Claude Opus model. The skill uses the open [Agent Skills](https://agentskills.io) format, so you can install it in other agents, but we have not evaluated those setups. Results depend strongly on the model. In [our benchmark](https://github.com/catalystneuro/nwb-convert-benchmark-results), the same skill converted 40% of the sessions with Claude Opus 4.5 and 99% with Claude Opus 5.5.
+!!! warning "Requires a strong understanding of the NWB standard"
+    An AI agent can quickly produce files that look correct and pass validation but misrepresent your data. Good results depend on how well you understand the meaning, requirements, and structure of the [NWB standard](../../../getting-started/data-standards/nwb.md).
 
-!!! warning "Check the results before you upload"
-    An AI agent can produce files that pass validation but misrepresent your data. You do not need to be an NWB expert, but you do need to know your data. Check that:
+    An agent can take shortcuts like these without asking you:
 
-    - Each recording uses the right data type, such as `ElectricalSeries` for voltage recordings
-    - Units, gains, and conversion factors come from your files or your equipment, and the values are plausible
+    - Using generic neurodata types (such as `TimeSeries`) instead of more modality-specific ones
     - Data streams are aligned correctly in time
     - Damaged or incomplete sessions were handled the way you want
     - The agent did not fill in metadata that you cannot confirm
 
-    Try the upload on the [DANDI Sandbox](https://sandbox.dandiarchive.org) first. If you are unsure about any of these checks, [ask us for help](https://github.com/dandi/helpdesk/discussions).
+    Before you upload, check the generated code, the metadata, and the converted files against your source data.
+
+    [NWB GUIDE](./nwb-guide.md) takes a different approach. It walks you through what the standard requires, and it converts supported formats with existing, tested code. If you are new to NWB, start there or [reach out to us for help](https://github.com/dandi/helpdesk/discussions).
 
 ## Overview
 
@@ -24,40 +25,88 @@ You describe your experiment and point the agent to your data. The agent then wo
 - Plan how to align data streams in time
 - Write a conversion repository that uses [NeuroConv](./neuroconv.md) and [PyNWB](./pynwb-matnwb.md)
 - Validate the NWB files with [NWB Inspector](https://nwbinspector.readthedocs.io/)
-- Upload the files to DANDI and fill in the Dandiset metadata
+- Upload the files to DANDI
+- Fill in the Dandiset metadata with the [dandiset-metadata](https://github.com/dandi/dandi-skills#dandiset-metadata) skill
 
 ## Getting Started with nwb-convert
 
-### Claude Code
+nwb-convert works with any AI agent that supports [Agent Skills](https://agentskills.io/clients). Choose your setup:
 
-1. Install [Claude Code](https://code.claude.com/docs/en/setup). It requires a paid Claude subscription, a Claude Console (API) account, or access through a supported cloud provider.
+=== "Claude Code"
 
-2. In Claude Code, add the NWB skills marketplace and install the skill:
+    1. Install [Claude Code](https://code.claude.com/docs/en/setup).
 
-    ```
-    /plugin marketplace add NeurodataWithoutBorders/nwb-skills
-    /plugin install nwb-convert@nwb-skills
-    ```
+    2. In Claude Code, install the NWB skills:
 
-3. Start the skill with the path to your data:
+        ```
+        /plugin install nwb-skills --marketplace NeurodataWithoutBorders/nwb-skills
+        ```
 
-    ```
-    /nwb-convert /path/to/your/data
-    ```
+    3. Start the skill with the path to your data:
 
-### Other Agents
+        ```
+        /nwb-convert /path/to/your/data
+        ```
 
-We have not evaluated nwb-convert with other agents or with models from other providers. To try one, choose an agent that supports [Agent Skills](https://agentskills.io/clients). Follow its instructions to install the `nwb-convert` folder from the [nwb-skills repository](https://github.com/NeurodataWithoutBorders/nwb-skills). Check the results with extra care.
+=== "Claude on the web"
+
+    A web session runs on a remote computer. Its [disk space is limited](https://code.claude.com/docs/en/cloud-environments#resource-limits), so a large dataset may not fit all at once.
+
+    1. Go to [claude.ai/customize/plugins](https://claude.ai/customize/plugins), select **Add > Add marketplace**, and enter `NeurodataWithoutBorders/nwb-skills`. Then add the `nwb-skills` plugin.
+
+    2. Start a new session at [claude.ai/code](https://claude.ai/code).
+
+    3. Give the web session access to your data. For a small recording session, you may be able to simply attach the files directly. The web session cannot open other files on your computer unless you [connect a folder](https://code.claude.com/docs/en/claude-code-on-the-web#use-a-folder-on-your-computer-from-a-cloud-session) through the Claude desktop app.
+
+    4. Start the skill with the path to your data:
+
+        ```
+        /nwb-convert /path/to/your/data
+        ```
+
+=== "Codex"
+
+    1. Install [Codex](https://github.com/openai/codex).
+
+    2. In a terminal, install the NWB skills:
+
+        ```bash
+        codex plugin marketplace add NeurodataWithoutBorders/nwb-skills
+        codex plugin add nwb-skills@nwb-skills
+        ```
+
+    3. Start Codex, and then start the skill with the path to your data. Codex uses `$` instead of `/` for skills:
+
+        ```
+        $nwb-convert /path/to/your/data
+        ```
+
+=== "Other"
+
+    1. Install an agent that supports [Agent Skills](https://agentskills.io/clients).
+
+    2. In the folder where you will work on the conversion, install the skill with [Agent Package Manager (APM)](https://microsoft.github.io/apm/):
+
+        ```bash
+        pip install apm-cli
+        apm install NeurodataWithoutBorders/nwb-skills/nwb-convert --target agent-skills
+        ```
+
+    3. Start your agent in that folder, and then start the skill with the path to your data:
+
+        ```
+        /nwb-convert /path/to/your/data
+        ```
 
 ## When to Use nwb-convert
 
-nwb-convert is ideal for:
+nwb-convert is ideal for users who know the NWB standard well and:
 
-- Experiments that combine several data streams, such as electrophysiology and behavior
-- Custom or lab-specific file formats that need their own conversion code
-- Users who want help writing Python conversion code
+- Have experiments that combine several data streams, such as electrophysiology and behavior
+- Have custom or lab-specific file formats that need their own conversion code
+- Want help writing Python conversion code
 
-For common formats and a graphical interface, consider [NWB GUIDE](./nwb-guide.md).
+For common formats, a graphical interface, or a first conversion to NWB, consider [NWB GUIDE](./nwb-guide.md).
 
 !!! note "Data privacy"
-    Most AI agents send the contents of the files that they read to an AI model provider, even when the agent runs on your computer. Check your institution's policies before you use one with sensitive data, such as data from human participants.
+    Most AI agents send the contents of the files that they read to an AI model provider, even when the agent itself runs on your computer. Check your institution's policies before you use one with sensitive data, such as data from human participants. Running local models in a sandbox, for example with [Ollama](https://ollama.com), is a common way to avoid the need for a remote service.
