@@ -23,7 +23,7 @@ You describe your experiment and point the agent to your data. The agent then wo
 
 ## Getting Started with nwb-convert
 
-1. Install an AI coding agent that supports [Agent Skills](https://agentskills.io), if you do not have one.
+1. Install an AI coding agent that supports [Agent Skills](https://agentskills.io/clients), if you do not have one.
 
 2. Install the skill. [Agent Package Manager (APM)](https://microsoft.github.io/apm/) installs it for any compatible agent. Run these commands in the folder where you will work on the conversion:
 
