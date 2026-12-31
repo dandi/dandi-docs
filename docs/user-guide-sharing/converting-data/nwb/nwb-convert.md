@@ -48,7 +48,7 @@ nwb-convert works with any AI agent that supports [Agent Skills](https://agentsk
 
 === "Claude on the web"
 
-    A web session runs on a remote computer with limited disk space. Use it to try the conversion on a small sample, and convert the full dataset on your own computer.
+    A web session runs on a remote computer. Its [disk space is limited](https://code.claude.com/docs/en/cloud-environments#resource-limits), so a large dataset may not fit all at once.
 
     1. Go to [claude.ai/customize/plugins](https://claude.ai/customize/plugins), select **Add > Add marketplace**, and enter `NeurodataWithoutBorders/nwb-skills`. Then add the `nwb-skills` plugin.
 
